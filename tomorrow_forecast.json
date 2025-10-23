@@ -1,0 +1,26 @@
+{
+  "date": "2025-10-24",
+  "model_used": "dmi_seamless",
+  "location": {
+    "latitude": 14.586995124816895,
+    "longitude": 121.0027847290039,
+    "elevation": 9.0
+  },
+  "apparent_temperature_mean": 32.470584869384766,
+  "apparent_temperature_max": 37.3535270690918,
+  "generated_at": "2025-10-23T19:10:02.019593",
+  "heat_index_categories": {
+    "mean_temperature": {
+      "level": "Extreme Caution",
+      "color": "orange",
+      "description": "Take extra precautions",
+      "effects": "Heat cramps and heat exhaustion are possible. Continued activity could lead to heat stroke."
+    },
+    "max_temperature": {
+      "level": "Extreme Caution",
+      "color": "orange",
+      "description": "Take extra precautions",
+      "effects": "Heat cramps and heat exhaustion are possible. Continued activity could lead to heat stroke."
+    }
+  }
+}

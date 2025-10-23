@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heat Index Forecast - Manila</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .forecast-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .forecast-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border-left: 5px solid;
+        }
+        
+        .forecast-card.safe { border-left-color: #28a745; }
+        .forecast-card.caution { border-left-color: #ffc107; }
+        .forecast-card.extreme-caution { border-left-color: #fd7e14; }
+        .forecast-card.danger { border-left-color: #dc3545; }
+        .forecast-card.extreme-danger { border-left-color: #6f42c1; }
+        
+        .temp-display {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .temp-display.safe { color: #28a745; }
+        .temp-display.caution { color: #ffc107; }
+        .temp-display.extreme-caution { color: #fd7e14; }
+        .temp-display.danger { color: #dc3545; }
+        .temp-display.extreme-danger { color: #6f42c1; }
+        
+        .level-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .level-badge.safe { background-color: #28a745; }
+        .level-badge.caution { background-color: #ffc107; color: #000; }
+        .level-badge.extreme-caution { background-color: #fd7e14; }
+        .level-badge.danger { background-color: #dc3545; }
+        .level-badge.extreme-danger { background-color: #6f42c1; }
+        
+        .recommendations {
+            margin-top: 40px;
+        }
+        
+        .recommendations h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .rec-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .rec-section h3 {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .rec-list {
+            list-style: none;
+        }
+        
+        .rec-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .rec-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .rec-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .meta-info {
+            background: #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .meta-info h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .refresh-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        
+        .refresh-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .forecast-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .temp-display {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌡️ Heat Index Forecast</h1>
+            <p>Manila, Philippines • {{ date }}</p>
+        </div>
+        
+        <div class="content">
+            <div class="forecast-grid">
+                <!-- Mean Temperature Card -->
+                <div class="forecast-card {{ mean_category.level.lower().replace(' ', '-') }}">
+                    <h2>Mean Heat Index</h2>
+                    <div class="temp-display {{ mean_category.level.lower().replace(' ', '-') }}">
+                        {{ mean_temp }}°C
+                    </div>
+                    <div class="level-badge {{ mean_category.level.lower().replace(' ', '-') }}">
+                        {{ mean_category.level }}
+                    </div>
+                    <p>{{ mean_category.description }}</p>
+                    <div style="margin-top: 15px; font-style: italic;">
+                        {{ mean_category.effects }}
+                    </div>
+                </div>
+                
+                <!-- Max Temperature Card -->
+                <div class="forecast-card {{ max_category.level.lower().replace(' ', '-') }}">
+                    <h2>Maximum Heat Index</h2>
+                    <div class="temp-display {{ max_category.level.lower().replace(' ', '-') }}">
+                        {{ max_temp }}°C
+                    </div>
+                    <div class="level-badge {{ max_category.level.lower().replace(' ', '-') }}">
+                        {{ max_category.level }}
+                    </div>
+                    <p>{{ max_category.description }}</p>
+                    <div style="margin-top: 15px; font-style: italic;">
+                        {{ max_category.effects }}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recommendations Section -->
+            <div class="recommendations">
+                <h2>🛡️ Safety Recommendations</h2>
+                
+                <div class="rec-section">
+                    <h3>For Mean Temperature ({{ mean_temp }}°C - {{ mean_category.level }})</h3>
+                    <ul class="rec-list">
+                        {% for rec in mean_recommendations %}
+                        <li>{{ rec }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                
+                {% if max_category.level != mean_category.level %}
+                <div class="rec-section">
+                    <h3>For Peak Temperature ({{ max_temp }}°C - {{ max_category.level }})</h3>
+                    <ul class="rec-list">
+                        {% for rec in max_recommendations %}
+                        <li>{{ rec }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Heat Index Scale Reference -->
+            <div class="recommendations">
+                <h2>📊 Heat Index Scale</h2>
+                <div class="rec-section">
+                    <ul class="rec-list">
+                        <li><strong>Safe:</strong> Below 27°C - Normal outdoor activity is safe</li>
+                        <li><strong>Caution:</strong> 27-32°C - Fatigue possible with prolonged exposure</li>
+                        <li><strong>Extreme Caution:</strong> 32-41°C - Heat cramps and exhaustion possible</li>
+                        <li><strong>Danger:</strong> 41-51°C - Heat cramps and exhaustion likely, heat stroke probable</li>
+                        <li><strong>Extreme Danger:</strong> Above 51°C - Heat stroke imminent</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Meta Information -->
+            <div class="meta-info">
+                <h3>📋 Forecast Details</h3>
+                <p><strong>Weather Model:</strong> {{ model_used }}</p>
+                <p><strong>Location:</strong> {{ "%.4f"|format(location.latitude) }}°N, {{ "%.4f"|format(location.longitude) }}°E</p>
+                <p><strong>Elevation:</strong> {{ location.elevation }}m above sea level</p>
+                <p><strong>Generated:</strong> {{ generated_at }}</p>
+                
+                <button class="refresh-btn" onclick="refreshForecast()">🔄 Refresh Forecast</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function refreshForecast() {
+            const btn = document.querySelector('.refresh-btn');
+            btn.innerHTML = '🔄 Refreshing...';
+            btn.disabled = true;
+            
+            fetch('/refresh')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        location.reload();
+                    } else {
+                        alert('Failed to refresh forecast: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    alert('Error refreshing forecast: ' + error);
+                })
+                .finally(() => {
+                    btn.innerHTML = '🔄 Refresh Forecast';
+                    btn.disabled = false;
+                });
+        }
+    </script>
+</body>
+</html>

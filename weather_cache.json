@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "last_updated": "2025-10-23T17:39:43.096778",
+    "location": {
+      "latitude": 14.6042,
+      "longitude": 120.9822
+    }
+  },
+  "daily_data": {
+    "2025-10-22": {
+      "year": 2025,
+      "month": 10,
+      "day": 22,
+      "day_of_week": 2,
+      "is_weekend": false,
+      "hourly_aggregations": {
+        "rain_mean": "0.045833334",
+        "rain_max": "0.4",
+        "rain_min": "0.0",
+        "wind_speed_100m_mean": "4.1105657",
+        "wind_speed_100m_max": "11.190442",
+        "wind_speed_100m_min": "1.4512063",
+        "wind_direction_100m_mean": "224.69678",
+        "wind_direction_100m_max": "348.6901",
+        "wind_direction_100m_min": "4.085537"
+      },
+      "daily_features": {
+        "temperature_2m_max": 31.195499420166016,
+        "temperature_2m_min": 26.445499420166016,
+        "temperature_2m_mean": 28.366334915161133,
+        "apparent_temperature_mean": 34.80903244018555,
+        "apparent_temperature_max": 38.31856918334961,
+        "apparent_temperature_min": 32.247802734375,
+        "relative_humidity_2m_mean": 81.70074462890625,
+        "relative_humidity_2m_max": 91.7896499633789,
+        "relative_humidity_2m_min": 69.26179504394531,
+        "cloud_cover_mean": 94.5,
+        "cloud_cover_max": 100.0,
+        "cloud_cover_min": 66.0
+      }
+    }
+  }
+}
